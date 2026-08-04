@@ -1,0 +1,209 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@source "../../../content/**/*";
+
+/* THEME: FUN */
+.fun {
+  --ui-positive: rgb(24, 21, 20);
+  --ui-negative: rgb(255, 255, 255);
+  --ui-secondary: rgb(224, 59, 133);
+  --ui-primary: rgb(98, 0, 255);
+  --ui-highlighted: rgb(255, 255, 255);
+  --ui-text: var(--ui-positive);
+
+  /* --ui-text: color-mix(in srgb, transparent 50%, var(--ui-positive)); */
+  --ui-text-muted: color-mix(in srgb, transparent 50%, var(--ui-text));
+  --ui-text-dimmed: color-mix(in srgb, transparent 10%, var(--ui-text));
+
+  --ui-text-inverted: var(--ui-negative);
+  --ui-text-inverted: var(--ui-negative);
+  --ui-text-highlighted: var(--ui-highlighted);
+
+  --ui-bg-inverted: var(--ui-text);
+}
+
+.fun {
+  .landing {
+    section .title {
+      @apply font-serif font-[300];
+    }
+  }
+  #hero,
+  #companyLogos {
+    --ui-text: color-mix(in srgb, transparent 50%, var(--ui-positive));
+    --ui-bg-inverted: var(--ui-text);
+    @apply text-default;
+  }
+  #companyLogos {
+    @apply border-current/20;
+    .container {
+      @apply py-6;
+    }
+  }
+  #hero .line-1 {
+    @apply font-serif font-[200];
+  }
+  #hero .line-2 {
+    @apply font-serif;
+  }
+  .app-logo {
+    @apply text-[#222];
+  }
+  section .card {
+    @apply border-[1.5px] border-default/12;
+
+    .title {
+      @apply font-sans font-normal mt-2 text-sm/5 sm:text-base/6 line-clamp-1;
+    }
+    .icon {
+      @apply size-16;
+    }
+    .description {
+      @apply mt-2 text-sm/5 sm:text-base/6 line-clamp-3;
+    }
+  }
+  #features {
+    .container {
+      /* @apply pt-[5rem]; */
+    }
+    .card {
+      @apply border-[1.5px] border-default/12;
+
+      .title {
+      }
+      .icon {
+      }
+    }
+  }
+  #discord {
+    /* --ui-negative: rgb(18, 18, 18);
+    --ui-bg: var(--ui-negative);
+
+    @apply bg-default; */
+  }
+  #discord .card {
+    @apply border-[1.5px] border-default/12 relative min-h-60 p-6;
+    .title {
+      @apply mb-2;
+    }
+    .description {
+      @apply text-left mx-0;
+    }
+    button {
+      @apply bottom-6 absolute mx-0;
+    }
+  }
+  #howItWorks {
+    /* --ui-text: var(--ui-secondary); */
+    @apply text-default pb-0 border-b border-(--ui-secondary);
+    @apply bg-[url('/images/parasol_beach_2b.jpg')] bg-position-[center_bottom_0rem]  pb-[45%] lg:pb-[60%] bg-contain lg:bg-contain bg-no-repeat;
+    .container {
+      @apply relative;
+    }
+    .card {
+      @apply border-current/15;
+      @apply flex px-6 text-center;
+      .title {
+        @apply text-current mt-2 text-sm/5 sm:text-base/6 line-clamp-1;
+      }
+      .icon {
+        @apply text-current;
+      }
+      .description {
+        @apply min-h-18;
+      }
+    }
+    .iconify {
+      @apply text-secondary;
+    }
+    .card.trader-step-2 {
+      @apply border-dashed border-secondary;
+    }
+  }
+  #bestDashboard {
+    @apply bg-[#000] text-highlighted border-y-0;
+    .icon {
+      @apply mt-0;
+    }
+    .features {
+      @apply lg:pt-[50%] pt-[60%];
+    }
+    a {
+      @apply border-transparent ring-transparent rounded-[9px] hover:border-(--ui-highlighted);
+    }
+    .container {
+      @apply bg-[url('/images/dash-0_noLogo.webp')] bg-position-[center_top_10rem] bg-contain bg-no-repeat;
+      @apply gap-3;
+    }
+  }
+
+  .pricing-tabs-trigger {
+    /* @apply data-[state=active]:text-[#FFF] data-[state=active]:bg-(--ui-positive); */
+    @apply data-[state=active]:text-highlighted data-[state=active]:bg-transparent;
+    @apply data-[state=active]:rounded-none;
+    @apply w-14 py-1.5;
+  }
+  .pricing-tabs [data-slot="label"] {
+    @apply text-(--ui-positive)/66;
+  }
+  .pricing-tabs [data-slot="indicator"] {
+    @apply bg-(--ui-positive)/66;
+  }
+  .pricing-tabs [data-state="active"] [data-slot="label"] {
+    @apply text-current;
+  }
+  #pricing {
+    --ui-negative: rgb(255, 255, 255);
+
+    /* --ui-text: var(--ui-positive);
+  --ui-bg-inverted: var(--ui-text); */
+    @apply bg-(--ui-negative);
+
+    h2.title {
+      @apply font-serif;
+    }
+    .pricing-info-table-row {
+      @apply text-(--ui-positive);
+    }
+    .description {
+      @apply max-w-xl;
+    }
+    .card {
+      @apply border-[1.5px] border-(--ui-positive)/15 hover:border-(--ui-positive) hover:rounded-none duration-600;
+      .badge {
+        @apply ring-transparent bg-transparent;
+      }
+      button {
+        @apply lg:text-lg;
+        @apply bg-(--ui-positive) hover:bg-(--ui-negative);
+        @apply text-(--ui-negative) hover:text-(--ui-positive) hover:border-(--ui-positive);
+        @apply active:text-(--ui-positive) active:bg-transparent active:border-current/20;
+      }
+    }
+  }
+}
+/* THEME: FUN */
+
+@theme static {
+  --text-tiny: 0.625rem;
+  --font-sans: "PPMori", "PPNeueMontreal", system-ui, sans-serif;
+  --font-mono: "PPNMM-V", system-ui, sans-serif;
+  --font-serif:
+    "PPEiko-Variable", "PPRightDidone-Casual", "PPRightSerif-Casual", serif,
+    sans-serif;
+  --font-object: "PP-Object-Sans", serif, sans-serif;
+  --font-serif-narrow:
+    "PPRightDidone-Narrow", "PPEiko-Variable", serif, sans-serif;
+
+  --animate-shimmer: shimmer 8s ease-in-out infinite alternate;
+
+  @keyframes shimmer {
+    0% {
+      background-position: 0% center;
+    }
+    100% {
+      background-position: 200% center;
+    }
+  }
+}

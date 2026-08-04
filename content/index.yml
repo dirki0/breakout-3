@@ -1,0 +1,136 @@
+seo:
+  title: Breakout
+  description: Crypto Prop Trading Firm - Get Funded Up to $200K
+title: | 
+  Trade our money.
+  Keep 80-90% of the profits.
+description: | 
+  Show you can grow an account, and trade with up to **$200K in funded capital.** No more liquidations, and you can take profits **24/7** on-demand.
+
+hero:
+  headline: "v2.0 — Now with predictive alerting"
+  links:
+    - label: "Choose an Evaluation"
+      color: neutral
+      size: xl
+      to: '#'
+
+logos:
+  title: Trusted by engineering teams at
+  items:
+    - i-simple-icons-vercel
+    - i-simple-icons-github
+    - i-simple-icons-linear
+    - i-simple-icons-supabase
+    - i-simple-icons-stripe
+features:
+  headline: 
+  title: "Why Traders Choose Breakout"
+  description: 
+  items:
+    - icon: i-arcticons-moneywallet
+      title: Payouts On-Demand
+      description: Withdraw your profits anytime, including multiple times per day..
+    - icon: i-arcticons-krungthai-business
+      title: Fast Funding
+      description: You can pass the trading test in 1 trade. No minimum or maximum time limits.
+    - icon: i-arcticons-documents
+      title: Trader-Friendly Rules
+      description: Trade freely without worrying about consistency rules, profit caps, or limitations on your trading style.
+    - icon: i-arcticons-yahoo-japan-finance
+      title: Elite Trading Environment
+      description: Liquidity from tier-1 centralized exchanges. Tight spreads with deep order book liquidity.
+    - icon: i-arcticons-paperwise
+      title: No Deposits
+      description: Pass the test and we provide the funded capital. You do not need to fund the account yourself.
+    - icon: i-arcticons-handyvertragde-servicewelt
+      title: Proven & Trusted
+      description: We’ve issued over 20,000 funded accounts since 2023 with 0 payout delays in all market conditions. Breakout is battle-tested.
+
+pricing:
+  headline: 
+  title: |
+    Transparent pricing. One-time fee.
+  description: |
+    What you see is what you pay. All evaluations include 80/20 profit split; 
+    upgrade to 90/10 at checkout.
+  items:
+    - price: $45
+      title: 1-step Classic
+      description: Widest 1-step drawdown
+    - price: $33
+      title: 1-step Pro
+      description: Higher target, lower price · Up to $200K
+    - price: $20
+      title: 1-step Turbo
+      description: Lowest price · Up to $200K
+
+mobile_promo:
+  title: |
+    Run your account from your phone
+  description: |
+    Track your evaluations, watch your drawdown limits in real time, and request payouts from anywhere. Available on iOS and Android.
+  image: ""
+
+how_it_works:
+  headline: By the numbers
+  title: "How it Works"
+  description: |
+    Pick, pass, profit: here's what to expect at every stage.
+  items:
+    - label: "Pick an Evaluation"
+      # label: Pick a 1-step or 2-step trading test with clear rules and no time limits.
+      description: |
+        Choose your account size and limits, then pay the one-time fee. This is your entire risk with no hidden costs that show up when you take a payout.
+      class: "i-arcticons-score-sheets"
+    - label: "Hit the target"
+      # label: Trade your funded account and keep up to 90% of your profits.
+      description: |
+        Trade to hit a profit target while staying within daily and total loss limits. Your account upgrades to 'funded' automatically when you hit your target.
+      class: "i-arcticons-finance"
+    - label: "Get funded and paid"
+      # label: Withdraw your profits anytime.
+      description: |
+        Keep 80-90% of the profits on your funded account and withdraw anytime, 24/7. Your first payout can come the same day you're funded.
+      class: "i-arcticons-business-empire"
+
+dashboard_features:
+  headline: No Delays. No Friction.
+  title: "Best-in-class trader dashboard"
+  description: Your all-in-one trading command center.
+  items:
+    - icon: i-lucide-zap
+      title: Withdraw profits on-demand.
+      description: Withdraw your profits anytime, including multiple times per day..
+    - icon: i-lucide-radar
+      title: Automatically pass the test when you hit your profit target.
+      description: You can pass the trading test in 1 trade. No minimum or maximum time limits.
+    - icon: i-lucide-layers
+      title: Monitor your drawdown limits in real-time.
+      description: Trade freely without worrying about consistency rules, profit caps, or limitations on your trading style.
+    - icon: i-lucide-git-commit-horizontal
+      title: Flex your payouts, climb the leaderboard, earn bonuses.
+      description: Liquidity from tier-1 centralized exchanges. Tight spreads with deep order book liquidity.
+
+faq:
+  headline: By the numbers
+  title: "Rules to Support Traders"
+  description: Our rules are clear, consistent, and focus on risk management.
+  items:
+    - value: "Pass the Breakout Evaluation"
+      label: Pick a 1-step or 2-step trading test with clear rules and no time limits.
+      class: "text-success"
+    - value: "Trade Your Funded Breakout Account"
+      label: Trade your funded account and keep up to 90% of your profits.
+      class: "text-primary"
+    - value: "Unlimited Payouts On-Demand"
+      label: Withdraw your profits anytime.
+      class: "text-info"
+
+disclosures:
+  title: | 
+    Important Disclosures about Breakout, Payward Oceanic Ltd. (“POL”) and the Funded-Trader Program
+  body: |
+    Breakout’s evaluation program is intentionally rigorous and designed to verify a trader’s risk-management skill and strategy discipline before any proprietary capital is allocated. Most applicants do not pass on their first attempt and there is no guarantee that your performance will improve or that you will pass any future evaluations. Prospective traders should purchase an evaluation only if they are confident in their trading ability and accept the risk of not qualifying for a funded account. Evaluation fees are non-refundable for each attempt once trading begins, regardless of outcome.
+    If you pass the evaluation phase and become a funded trader (“FT”) with POL, all market-facing transactions, if any, are carried out exclusively by POL, for POL’s own principal account and at its sole discretion. FTs do not own any trading account or position, and hold no beneficial or proprietary interest in POL’s accounts, assets or trades. When an FT submits a trade idea, POL may, in its absolute discretion, either (i) record the idea as an internal, administrative book entry and calculate a hypothetical result without routing any order externally, or (ii) accept the idea for POL’s proprietary book and route the transaction to a market maker or exchange. FTs have no control over, or visibility into, the method POL selects.
+    POL may receive financial incentives from third parties based on trade ideas provided by FTs. Any such revenue is retained solely by POL and is not shared with FTs. Because such financial incentives are not included in PnL for FTs, conflicts of interest may exist between POL and each FT. FTs should carefully consider these conflicts before participating. In addition, because Breakout earns fees each time an evaluation trader fails and then re-purchases an evaluation, conflicts of interest may also exist between Breakout and each evaluation trader.

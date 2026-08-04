@@ -1,0 +1,484 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap");
+
+@import "tailwindcss";
+@import "@nuxt/ui";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@source "../../../content/**/*";
+
+* {
+  font-variant-ligatures: none;
+}
+:root {
+  --ui-secondary: rgb(255, 0, 93);
+  --ui-primary: rgb(0, 183, 255);
+  --ui-muted: color-mix(in srgb, transparent 90%, var(--ui-positive));
+
+  --ui-text: color-mix(in srgb, transparent 30%, var(--ui-positive));
+  --ui-text-muted: color-mix(in srgb, transparent 25%, var(--ui-text));
+  --ui-text-dimmed: color-mix(in srgb, transparent 50%, var(--ui-text));
+  --ui-text-inverted: var(--ui-negative);
+  --ui-text-highlighted: var(--ui-positive);
+
+  --ui-bg-inverted: var(--ui-text);
+  --ui-bg-muted: color-mix(in srgb, transparent 95%, var(--ui-positive));
+  --ui-bg: var(--ui-negative);
+
+  --ui-bg-elevated: color-mix(in srgb, transparent 80%, var(--ui-positive));
+  --ui-bg-highlighted: color-mix(in srgb, transparent 30%, var(--ui-positive));
+
+  --ui-border: var(--ui-text);
+  --ui-border-muted: var(--ui-text-muted);
+  --ui-border-dimmed: var(--ui-text-dimmed);
+  --ui-border-highlighted: var(--ui-positive);
+}
+.light {
+  --ui-bg-inverted: var(--ui-text);
+  --ui-negative: rgb(255, 255, 255);
+  --ui-positive: rgb(0, 0, 0);
+
+  --ui-text: var(--ui-positive);
+}
+.dark {
+  --ui-positive: rgb(255, 255, 255);
+  --ui-negative: rgb(0, 0, 0);
+}
+body {
+  @apply min-w-xs;
+  ::selection {
+    @apply bg-primary/15 text-primary;
+  }
+}
+.app-header {
+  @apply border-transparent bg-transparent backdrop-blur-sm h-(--ui-header-height) sticky top-0 z-50;
+
+  .app-logo {
+    @apply h-10 -mb-3;
+  }
+  .container {
+    @apply w-full max-w-(--ui-container) mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 h-(--ui-header-height);
+  }
+}
+.app-footer {
+  .container {
+    @apply w-full max-w-(--ui-container) mx-auto px-4 sm:px-6 lg:px-8 flex;
+  }
+  .app-logo {
+  }
+}
+.landing {
+  @apply font-[400] text-xs;
+
+  .highlight {
+    @apply text-primary inline-block;
+  }
+  section {
+    @apply py-18 pt-12 scroll-mt-(--ui-header-height);
+    @apply border-current/15 border-b;
+  }
+  section .container {
+    @apply w-full max-w-(--ui-container) mx-auto px-4 sm:px-6 lg:px-8 flex flex-col py-16 sm:py-24 lg:py-32 gap-6 sm:gap-12;
+  }
+  section .title {
+    @apply text-2xl/6 sm:text-4xl/9 lg:text-5xl/11 text-center font-bold mx-auto;
+  }
+  section .description {
+    @apply text-base/4 sm:text-2xl/6 text-center mx-auto;
+  }
+
+  section .left {
+    @apply w-1/2 flex-col flex gap-6 lg:px-4;
+  }
+
+  #hero {
+    .description {
+      @apply max-w-4xl;
+    }
+    .description p {
+      @apply my-0 text-base/5 lg:text-2xl;
+    }
+    .container {
+      @apply gap-6;
+    }
+  }
+  #promises {
+    @apply py-0;
+    .title,
+    .description {
+      @apply text-left;
+    }
+    .container {
+      @apply gap-6 py-24;
+    }
+  }
+  #mobilePromo {
+    @apply py-0;
+    .title,
+    .description {
+      @apply text-left;
+    }
+    .container {
+      @apply gap-6 py-24;
+    }
+  }
+  .card {
+    @apply border-[1.5px] rounded-2xl border-default/10 p-9;
+
+    .title {
+      @apply text-xl font-sans text-left font-semibold line-clamp-1;
+    }
+    .description {
+      @apply mt-2 text-sm/5 sm:text-base/6 line-clamp-4;
+    }
+    .icon {
+      @apply size-14 mx-auto;
+    }
+  }
+  .grid-custom {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3;
+  }
+
+  #stats {
+    @apply text-center py-6;
+    .stat {
+      @apply text-4xl;
+    }
+    .container {
+      @apply py-6;
+    }
+  }
+}
+#howItWorks {
+  .card {
+    @apply min-h-60 lg:min-h-70 rounded-2xl w-full border-[1.5px] border-default/10;
+    @apply flex px-6 text-center;
+    .title {
+      @apply font-normal text-highlighted mt-2 text-sm/5 sm:text-base/6 line-clamp-1;
+    }
+    .icon {
+      @apply text-highlighted;
+    }
+    .description {
+      @apply min-h-24;
+    }
+  }
+  .card.trader-step-2 {
+    @apply border-dashed border-default;
+  }
+}
+#faq {
+  .grid-custom {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-3;
+    @apply hidden lg:grid;
+  }
+  .card {
+    @apply min-h-45;
+    .title,
+    .description {
+      @apply text-left mx-0;
+    }
+  }
+  .faq-accordion-item {
+    @apply lg:px-6 px-3 lg:py-2;
+    @apply data-[state=open]:bg-primary;
+    @apply data-[state=open]:text-inverted;
+    @apply ring-[0.5px] ring-[var(--ui-positive)]/5 border-none;
+    @apply hover:text-primary data-[state=open]:hover:text-inverted;
+
+    .faq-accordion-label {
+      @apply data-[state=open]:bg-inverted;
+      @apply data-[state=open]:text-inverted;
+      @apply text-xs lg:text-sm;
+    }
+  }
+  .faq-accordion-item[data-state="open"] .faq-accordion-label {
+    @apply font-bold;
+  }
+}
+#companyLogos {
+  .container {
+    @apply py-12;
+  }
+}
+#bestDashboard {
+  .headline {
+    @apply block mx-auto text-2xl;
+  }
+  a.google-store-link,
+  a.apple-store-link {
+    @apply border-transparent ring-transparent rounded-[9px] hover:border-[#FFF] bg-[#000] hover:bg-[#000]/75;
+  }
+}
+#pricing {
+  .container {
+    @apply gap-3;
+  }
+  @apply gap-3;
+  .pricing-tabs-trigger {
+    @apply w-14 py-1.5 rounded-none;
+  }
+  .pricing-info-table-row {
+    @apply flex justify-between text-xs py-1;
+    @apply py-2 border-t-[1.5px] border-(--ui-positive)/10;
+  }
+  .description {
+    @apply max-w-4xl mt-0 mb-12 text-base/4 sm:text-2xl/6;
+  }
+  .card {
+    @apply border-[1.5px] p-6 max-w-sm mx-auto;
+    .badge {
+      @apply ring;
+    }
+    button {
+      @apply lg:text-lg;
+    }
+  }
+  .pricing-tabs [data-slot="indicator"] {
+    @apply rounded-none;
+  }
+}
+
+section#disclosures {
+  @apply py-0 sm:py-0 lg:py-0;
+  .container {
+    @apply py-12 sm:py-12 lg:py-12;
+  }
+}
+#discord .card {
+  @apply border-[1.5px] border-default/12 relative min-h-60 p-6;
+  .title {
+    @apply mb-2;
+  }
+  .description {
+    @apply text-left mx-0;
+  }
+  button {
+    @apply bottom-6 absolute mx-0;
+  }
+}
+.app-footer {
+  /* @apply py-0 sm:py-0 lg:py-0; */
+  @apply pb-48 sm:pb-48 lg:pb-48;
+}
+
+/* THEME: MODERN */
+.modern {
+  --ui-positive: rgb(255, 255, 255);
+  --ui-negative: rgb(0, 0, 0);
+  --ui-secondary: rgb(255, 0, 93);
+  --ui-primary: rgb(0, 183, 255);
+
+  --ui-text: color-mix(in srgb, transparent 50%, var(--ui-positive));
+  --ui-text-muted: color-mix(in srgb, transparent 50%, var(--ui-text));
+  --ui-text-dimmed: color-mix(in srgb, transparent 10%, var(--ui-text));
+
+  --ui-text-inverted: var(--ui-negative);
+  --ui-text-highlighted: var(--ui-positive);
+
+  --ui-bg-inverted: var(--ui-text);
+}
+
+.modern {
+  #hero {
+  }
+
+  .card {
+    @apply border-[1.5px] border-default/12;
+
+    .title {
+      @apply font-normal mt-2 text-sm/5 sm:text-base/6 line-clamp-1;
+    }
+    .icon {
+      @apply size-16;
+    }
+    .description {
+      @apply mt-2 text-sm/5 sm:text-base/6 line-clamp-3;
+    }
+  }
+
+  #discord .card {
+    @apply border-[1.5px] border-default/12 relative min-h-60 p-6;
+    .title {
+      @apply mb-2;
+    }
+    .description {
+      @apply text-left mx-0;
+    }
+    button {
+      @apply bottom-6 absolute mx-0;
+    }
+  }
+  #howItWorks {
+    @apply bg-[url('/images/become_trader_0.jpg')];
+    .card {
+      @apply border-default/15;
+      @apply flex px-6 text-center;
+      .title {
+        @apply font-normal text-highlighted mt-2 text-sm/5 sm:text-base/6 line-clamp-1;
+      }
+      .icon {
+        @apply text-highlighted;
+      }
+      .description {
+        @apply min-h-18;
+      }
+    }
+    .card.trader-step-2 {
+      @apply border-dashed border-default;
+    }
+  }
+  #bestDashboard {
+    @apply bg-secondary;
+    .headline {
+      @apply block mx-auto text-2xl;
+    }
+    a.google-store-link,
+    a.apple-store-link {
+      @apply border-transparent ring-transparent rounded-[9px] hover:border-[#FFF] bg-[#000] text-primary;
+    }
+  }
+
+  .pricing-tabs-trigger {
+    @apply w-14 py-1.5 border-0;
+  }
+  .pricing-tabs [data-slot="label"] {
+    @apply text-(--ui-positive);
+  }
+  .pricing-tabs [data-state="active"] [data-slot="label"] {
+    @apply text-current;
+  }
+  #pricing {
+    --ui-negative: rgb(255, 255, 255);
+    --ui-positive: rgb(0, 0, 0);
+    /* --ui-bg: var(--ui-negative); */
+
+    /* --ui-text: var(--ui-positive);
+  --ui-bg-inverted: var(--ui-text); */
+    @apply text-(--ui-positive) bg-(--ui-negative);
+
+    .pricing-info-table-row {
+      @apply text-(--ui-positive);
+    }
+    .card {
+      @apply py-12;
+      @apply border-[1.5px] border-(--ui-positive)/15 hover:border-(--ui-positive);
+      .badge {
+        @apply bg-transparent text-current ring-current;
+      }
+      button {
+        @apply lg:text-lg;
+        @apply bg-(--ui-positive) hover:bg-(--ui-negative);
+        @apply text-(--ui-negative) hover:text-(--ui-positive) hover:border-(--ui-positive);
+        @apply active:text-(--ui-positive) active:bg-[#EEE] active:border-[#EEE];
+      }
+    }
+  }
+}
+/* THEME: MODERN */
+
+@theme static {
+  --text-tiny: 0.625rem;
+  --font-sans: "PPMori", "PPNeueMontreal", system-ui, sans-serif;
+  --font-mono: "PPNMM-V", system-ui, sans-serif;
+  --font-serif:
+    "PPEiko-Variable", "PPRightDidone-Casual", "PPRightSerif-Casual", serif,
+    sans-serif;
+  --font-object: "PP-Object-Sans", serif, sans-serif;
+  --font-serif-narrow:
+    "PPRightDidone-Narrow", "PPEiko-Variable", serif, sans-serif;
+
+  --animate-shimmer: shimmer 8s ease-in-out infinite alternate;
+
+  @keyframes shimmer {
+    0% {
+      background-position: 0% center;
+    }
+    100% {
+      background-position: 200% center;
+    }
+  }
+}
+
+/* FONTS */
+@font-face {
+  font-family: "PPMori";
+  src:
+    local("PPMori"),
+    url("~/assets/fonts/PPMori-Variable.woff2") format("woff2");
+}
+@font-face {
+  font-family: "PPRightDidone-Casual";
+  src:
+    local("PPRightDidone-Casual"),
+    url("~/assets/fonts/PPRightDidone-CasualVariable.woff") format("woff");
+}
+@font-face {
+  font-family: "PPEiko-Variable";
+  src:
+    local("PPEiko-Variable"),
+    url("~/assets/fonts/eiko/PPEiko-Variable.ttf") format("truetype");
+}
+@font-face {
+  font-family: "PPEikoItalic-Variable";
+  src:
+    local("PPEikoItalic-Variable"),
+    url("~/assets/fonts/eiko/PPEikoItalic-Variable.ttf") format("truetype");
+}
+@font-face {
+  font-family: "PP-Object-Sans";
+  src:
+    local("PP-Object-Sans"),
+    url("~/assets/fonts/PP_Object_Sans_Variable.woff2") format("woff2");
+}
+@font-face {
+  font-family: "PPNMM-V";
+  src:
+    local("PPNMM-V"),
+    url("~/assets/fonts/PPNeueMontrealMono-Variable.woff2") format("woff2");
+}
+/* FONTS */
+
+/* Trust Pilot Widget */
+#trustPilot {
+  --ui-negative: rgb(255, 255, 255);
+  --ui-positive: rgb(0, 0, 0);
+  @apply text-default;
+  .tp-widget-review {
+    @apply w-full text-xs overflow-hidden;
+    @apply ring ring-[var(--ui-muted)] ring-[0.5px] p-6 h-40;
+  }
+  .tp-widget-reviews-grid {
+    @apply ring ring-[var(--ui-muted)] ring-[0.5px];
+  }
+  .tp-widget-reviews-list {
+    @apply gap-0 grid sm:grid-cols-2 lg:grid-cols-4 border-[0.5px];
+  }
+  .tp-widget-stars {
+    @apply hidden;
+  }
+
+  .tp-widget-review .reply {
+    @apply hidden;
+  }
+  .date-and-user-info-wrapper {
+    @apply text-xs mb-2;
+  }
+  .tp-widget-review .text {
+    @apply line-clamp-3 text-dimmed;
+  }
+
+  .date-and-user-info-wrapper {
+    @apply flex flex-wrap gap-1.5 text-dimmed;
+  }
+
+  .tp-widget-review .header {
+    @apply text-sm mb-1 line-clamp-1;
+  }
+
+  .tp-widget-review button {
+    @apply hidden;
+  }
+}
+/* Trust Pilot Widget */
